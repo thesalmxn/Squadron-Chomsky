@@ -55,3 +55,8 @@ python -m venv .venv
 .\.venv\Scripts\activate.bat
 # macOS / Linux:
 source .venv/bin/activate
+
+### 2. Install Dependancies
+
+python -m pip install --upgrade pip
+pip install torch
