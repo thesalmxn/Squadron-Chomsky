@@ -55,8 +55,39 @@ python -m venv .venv
 .\.venv\Scripts\activate.bat
 # macOS / Linux:
 source .venv/bin/activate
+```
 
-### 2. Install Dependancies
+### 2. Install Dependencies
 
+```bash
 python -m pip install --upgrade pip
 pip install torch
+```
+
+### 3. Run Verification
+
+```bash
+python run_mission_09.py
+```
+
+You can also run each module directly to check its standalone self-test output:
+
+```bash
+python adaptive_rag_tpu_router.py
+python crag_selfrag_protocol.py
+python torchtpu_hbm_indexer.py
+python route_hijack_sentinel.py
+```
+
+## Verification Summary
+
+All four modules and the unified runner (`run_mission_09.py`) were verified across their core behaviors:
+
+- **Device & Routing:** Confirmed `torch_tpu` -> `cuda` -> `cpu` fallback, Route A/B/C classification, and multi-hop decomposition.
+- **CRAG & Self-RAG:** Confirmed `0.72` / `0.38` band thresholds, sentence-strip pruning, relay query generation, and grounding-aware beam ranking.
+- **HBM MaxSim & Contradictions:** Confirmed `torch.bfloat16` tensor storage, masked `einsum` MaxSim scoring, and post-1987 SN 1987A claim precedence over legacy pre-1987 entries.
+- **Hijack & Loop Defense:** Confirmed stripping of spoofed override/critique tags, `K_max = 3` hop limits, and termination of sponge loops at `J >= 0.85`.
+
+## Conclusion
+
+Mission 09 restores **AURA Subsystem 09** (`+7.1% -> 63.9%` integrity) in Sector `SEC-09-LMC` by pairing complexity-aware routing and CRAG/Self-RAG verification with `bfloat16` ColBERT MaxSim retrieval, temporal-authority contradiction resolution, and Ship Anomaly 09 injection and loop defenses—all while remaining portable across `torch_tpu`, CUDA, and CPU runtimes.
