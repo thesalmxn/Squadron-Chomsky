@@ -34,5 +34,7 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 # Windows (Command Prompt):
 .\.venv\Scripts\activate.bat
+
+
 # macOS / Linux:
 source .venv/bin/activate
